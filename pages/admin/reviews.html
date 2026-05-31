@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Vlerësime · SUNOVA Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/base.css"/>
+  <link rel="stylesheet" href="/css/admin.css"/>
+</head>
+<body class="admin" data-adm-page="reviews">
+
+<header class="adm-nav">
+  <span class="adm-brand">SUNOVA <small>ADMIN</small></span>
+  <nav>
+    <a href="/admin">Paneli</a>
+    <a href="/admin/leads">Kërkesa</a>
+    <a href="/admin/reviews" class="active">Vlerësime</a>
+    <a href="/admin/products">Produkte</a>
+  </nav>
+  <a href="/" class="adm-site" target="_blank" rel="noopener">↗ Faqja</a>
+  <form method="post" action="/admin/logout" style="margin-left:8px"><button class="btn ghost sm" type="submit">Dil</button></form>
+</header>
+
+<main class="adm-shell">
+  <h1 class="adm-page-title">Vlerësime</h1>
+  <p class="adm-page-sub">Modero testimonialet që shfaqen në faqe. Vlerësime jo-aktive mbahen, por nuk shfaqen.</p>
+
+  <div class="adm-card">
+    <div class="adm-card-head"><h3>Shto review të re</h3></div>
+    <form class="adm-form" id="adm-review-form">
+      <div class="row">
+        <div>
+          <label>Emri i klientit *</label>
+          <input class="adm-input" name="name" required maxlength="120"/>
+        </div>
+        <div>
+          <label>Roli / Qyteti</label>
+          <input class="adm-input" name="role" placeholder="Tiranë — Sistem 10kW" maxlength="160"/>
+        </div>
+      </div>
+      <div class="full">
+        <label>Teksti i review *</label>
+        <textarea class="adm-input" name="text" rows="3" required maxlength="2000"></textarea>
+      </div>
+      <div class="row">
+        <div>
+          <label>Yje</label>
+          <select class="adm-select" name="stars">
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+            <option value="2">★★☆☆☆ (2)</option>
+            <option value="1">★☆☆☆☆ (1)</option>
+          </select>
+        </div>
+        <div>
+          <label>Statusi</label>
+          <label style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--text2);font-size:13px;display:flex;align-items:center;gap:8px;margin-top:4px">
+            <input type="checkbox" name="approved" value="1" checked/>
+            Aktivizo menjëherë
+          </label>
+        </div>
+      </div>
+      <div class="actions"><button type="submit" class="btn gold">Shto Review</button></div>
+    </form>
+  </div>
+
+  <div class="adm-card">
+    <div class="adm-card-head"><h3>Të gjitha reviews</h3></div>
+    <div class="adm-card-body">
+      <table class="adm-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Klienti</th><th>Teksti</th><th>Yje</th><th>Statusi</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="adm-reviews-body"><tr><td colspan="6" class="adm-empty">Po ngarkohet…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="/js/admin/admin.js"></script>
+</body>
+</html>

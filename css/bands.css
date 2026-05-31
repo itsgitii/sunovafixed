@@ -1,0 +1,152 @@
+/* ═══════════════════════════════════════════════════════════════
+   BANDS — service icons strip, marquee, trust stat bar, CTA band
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Service icons bar ──────────────────────────────────────── */
+.services-bar {
+  background: var(--navy);
+  padding: 20px 48px;
+  display: flex; justify-content: center; flex-wrap: wrap;
+}
+.svc-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 32px;
+  border-right: 1px solid rgba(255,255,255,.06);
+}
+.svc-item:last-child { border-right: none; }
+.svc-icon { font-size: 20px; display: inline-flex; align-items: center; }
+.svc-icon { color: var(--gold2); }
+.svc-icon .ic { width: 22px; height: 22px; }
+.svc-text { display: flex; flex-direction: column; }
+.svc-name { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold2); }
+.svc-sub  { font-size: 11px; color: rgba(255,255,255,.45); }
+
+/* ── Marquee ticker ─────────────────────────────────────────── */
+.marquee-band {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  padding: 10px 0;
+  white-space: nowrap;
+  position: relative;
+}
+.marquee-band::before,
+.marquee-band::after {
+  content: '';
+  position: absolute; top: 0; bottom: 0;
+  width: 60px; z-index: 1; pointer-events: none;
+}
+.marquee-band::before { left:  0; background: linear-gradient(90deg,  var(--bg2), transparent); }
+.marquee-band::after  { right: 0; background: linear-gradient(-90deg, var(--bg2), transparent); }
+.minner { display: inline-flex; animation: roll 35s linear infinite; align-items: center; }
+.mi {
+  display: inline-flex; align-items: center;
+  padding: 0 18px;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+}
+.mi-dot { color: var(--gold); padding: 0 4px; font-size: 10px; }
+@keyframes roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── Trust stat bar ─────────────────────────────────────────── */
+#trust { background: var(--bg); padding: 48px 48px; }
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-radius: var(--rlg);
+  overflow: hidden;
+  max-width: 1040px; margin: 0 auto;
+}
+.trust-cell {
+  background: var(--bg);
+  padding: 24px 20px;
+  text-align: center;
+  transition: background .2s;
+}
+.trust-cell:hover { background: var(--bg2); }
+.trust-icon { font-size: 24px; margin-bottom: 8px; display: inline-flex; align-items: center; justify-content: center; color: var(--gold); }
+.trust-icon .ic { width: 24px; height: 24px; }
+.trust-num  {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 32px; font-weight: 800; color: var(--navy); line-height: 1;
+}
+.trust-num .unit { font-size: 16px; color: var(--gold); }
+.trust-lbl {
+  font-size: 11px; color: var(--muted);
+  letter-spacing: .8px; text-transform: uppercase;
+  margin-top: 6px; font-weight: 600;
+}
+
+/* ── CTA band ───────────────────────────────────────────────── */
+#ctab {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+  padding: 72px 48px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+#ctab::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 700px; height: 240px;
+  background: radial-gradient(ellipse, rgba(201,168,76,.06), transparent 70%);
+  pointer-events: none;
+}
+.ctab-tag {
+  font-size: 11px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold2);
+  margin-bottom: 14px;
+}
+.ctab-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(26px, 4vw, 46px);
+  font-weight: 800; line-height: 1.15; letter-spacing: -1px;
+  color: #fff; margin-bottom: 24px;
+}
+.ctab-title em { font-style: italic; color: var(--gold2); }
+.ctab-offer {
+  display: inline-block;
+  background: rgba(201,168,76,.08);
+  border: 1px solid rgba(201,168,76,.22);
+  border-radius: var(--rfull);
+  padding: 8px 20px;
+  font-size: 13px; color: rgba(255,255,255,.75);
+  margin-bottom: 28px;
+}
+.ctab-offer span { color: var(--gold2); font-weight: 700; }
+.ctab-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  #trust      { padding: 36px 24px; }
+  .trust-grid { grid-template-columns: 1fr 1fr; }
+
+  .services-bar { padding: 16px; }
+  .svc-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    width: 50%; justify-content: center; padding: 12px 16px;
+  }
+  .svc-item:nth-child(3),
+  .svc-item:nth-child(4) { border-bottom: none; }
+
+  #ctab { padding: 56px 24px; }
+}
+@media (max-width: 768px) {
+  .trust-num     { font-size: 26px; }
+  .services-bar  { padding: 12px; }
+  .ctab-actions  { flex-direction: column; align-items: center; }
+  #ctab          { padding: 48px 20px; }
+}
+@media (max-width: 480px) {
+  #trust      { padding: 28px 16px; }
+  .trust-grid { grid-template-columns: 1fr 1fr; }
+  .trust-cell { padding: 20px 10px; }
+  .trust-num  { font-size: 22px; }
+
+  .svc-item { width: 100%; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .svc-item:last-child { border-bottom: none; }
+
+  #ctab { padding: 40px 16px; }
+}

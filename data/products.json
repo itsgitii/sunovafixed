@@ -1,0 +1,244 @@
+{
+  "products": [
+    {
+      "id": "prod-pv",
+      "featured": true,
+      "category": "Sistem fotovoltaik",
+      "name": "SUNOVA ProSeries Elite 10kW",
+      "description": "Sistem i avancuar me panele monokristaline dhe inverter inteligjent. Strukturë 100% inoks detar, e përshtatur për klimën shqiptare.",
+      "icon": "sun",
+      "iconAlt": "Panel diellor",
+      "badge": {
+        "text": "Më i shituri",
+        "variant": "gold"
+      },
+      "specialOffer": "Ofertë speciale: montim <strong>FALAS</strong> sot.",
+      "specs": [
+        {
+          "k": "Fuqia",
+          "v": "10 kWp"
+        },
+        {
+          "k": "Efikasiteti",
+          "v": "22.3%"
+        },
+        {
+          "k": "Materiali",
+          "v": "Inoks 316L"
+        },
+        {
+          "k": "Garancia e panelit",
+          "v": "25 vjet"
+        }
+      ],
+      "price": "€4,200",
+      "priceUnit": "/ sistemi",
+      "priceLabel": "Çmimi fillon nga",
+      "actions": [
+        {
+          "label": "Bli tani",
+          "variant": "primary",
+          "href": "#contact"
+        },
+        {
+          "label": "Na telefono për ofertën",
+          "variant": "outline",
+          "href": "#contact"
+        }
+      ],
+      "image": "/assets/images/products/solar-panels-proseries-1.png",
+      "images": [
+        {
+          "url": "/assets/images/products/solar-panels-proseries-1.png",
+          "alt": "Panele fotovoltaike SUNOVA ProSeries në çati vile pranë detit",
+          "primary": true
+        },
+        {
+          "url": "/assets/images/products/solar-panels-proseries-2.png",
+          "alt": "Pamje nga afër e paneleve fotovoltaike të zeza"
+        },
+        {
+          "url": "/assets/images/products/solar-panels-proseries-3.png",
+          "alt": "Sistem panelesh diellore në çati moderne"
+        }
+      ]
+    },
+    {
+      "id": "prod-shower",
+      "category": "Dush diellor",
+      "name": "AquaNova Inox Pro 60L",
+      "description": "Dush diellor me inoks AISI 304 dhe dizajn minimalist italian. Kapacitet 60 litra dhe ngrohje e shpejtë.",
+      "icon": "shower",
+      "iconAlt": "Dush diellor",
+      "badge": {
+        "text": "I ri",
+        "variant": "new"
+      },
+      "specs": [
+        {
+          "k": "Kapaciteti",
+          "v": "60 litra"
+        },
+        {
+          "k": "Materiali",
+          "v": "AISI 304"
+        },
+        {
+          "k": "Temperatura",
+          "v": "deri në 65°C"
+        }
+      ],
+      "price": "€380",
+      "priceUnit": "/ copë",
+      "priceLabel": "Çmimi",
+      "actions": [
+        {
+          "label": "Bli tani",
+          "variant": "primary",
+          "href": "#contact"
+        }
+      ],
+      "image": "/assets/images/products/solar-shower-aquanova-1.png",
+      "images": [
+        {
+          "url": "/assets/images/products/solar-shower-aquanova-1.png",
+          "alt": "Dush diellor AquaNova prej inoksi pranë pishinës",
+          "primary": true
+        },
+        {
+          "url": "/assets/images/products/solar-shower-aquanova-2.png",
+          "alt": "Dush diellor inoks në ambient vile me pishinë"
+        },
+        {
+          "url": "/assets/images/products/solar-shower-aquanova-3.png",
+          "alt": "Dush diellor inoks në tarracë me pamje deti"
+        }
+      ]
+    },
+    {
+      "id": "prod-battery",
+      "category": "Akumulator energjie",
+      "name": "PowerVault 10kWh",
+      "description": "Teknologji LiFePO4 me siguri të lartë dhe mbi 6,000 cikle karikimi. Ruani energjinë diellore për natën.",
+      "icon": "battery",
+      "iconAlt": "Akumulator",
+      "pvisVariant": "blue",
+      "specs": [
+        {
+          "k": "Kapaciteti",
+          "v": "10 kWh"
+        },
+        {
+          "k": "Ciklet",
+          "v": "6,000+"
+        },
+        {
+          "k": "Efikasiteti",
+          "v": "96%"
+        }
+      ],
+      "price": "€2,800",
+      "priceUnit": "/ njësi",
+      "priceLabel": "Çmimi",
+      "actions": [
+        {
+          "label": "Bli tani",
+          "variant": "primary",
+          "href": "#contact"
+        }
+      ],
+      "image": "/assets/images/products/battery-powervault-1.png",
+      "images": [
+        {
+          "url": "/assets/images/products/battery-powervault-1.png",
+          "alt": "Akumulator energjie PowerVault i montuar në mur",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-inverter",
+      "category": "Inverter hibrid",
+      "name": "SmartWave Hybrid 8kW",
+      "description": "Inverter hibrid me WiFi dhe aplikacion të dedikuar. Monitorim në kohë reale nga telefoni.",
+      "icon": "bolt",
+      "iconAlt": "Inverter",
+      "specs": [
+        {
+          "k": "Fuqia",
+          "v": "8 kW"
+        },
+        {
+          "k": "Efikasiteti",
+          "v": "98.3%"
+        },
+        {
+          "k": "Monitorimi",
+          "v": "Aplikacion / WiFi"
+        }
+      ],
+      "price": "€1,200",
+      "priceUnit": "/ copë",
+      "priceLabel": "Çmimi",
+      "actions": [
+        {
+          "label": "Bli tani",
+          "variant": "primary",
+          "href": "#contact"
+        }
+      ],
+      "image": "/assets/images/products/inverter-smartwave-1.png",
+      "images": [
+        {
+          "url": "/assets/images/products/inverter-smartwave-1.png",
+          "alt": "Inverter hibrid SmartWave i instaluar në mur teknik",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "prod-heater",
+      "category": "Ngrohës uji diellor",
+      "name": "ThermoSol 300L",
+      "description": "Kolektorë tubularë nën presion me mbrojtje kundër ngrirjes. Ideal për shtëpi dhe hotele. 100% inoks.",
+      "icon": "leaf",
+      "iconAlt": "Ngrohës uji",
+      "badge": {
+        "text": "Premium",
+        "variant": "gold"
+      },
+      "specs": [
+        {
+          "k": "Kapaciteti",
+          "v": "300 litra"
+        },
+        {
+          "k": "Sistemi",
+          "v": "Nën presion"
+        },
+        {
+          "k": "Materiali",
+          "v": "100% inoks"
+        }
+      ],
+      "price": "€850",
+      "priceUnit": "/ sistemi",
+      "priceLabel": "Çmimi",
+      "actions": [
+        {
+          "label": "Bli tani",
+          "variant": "primary",
+          "href": "#contact"
+        }
+      ],
+      "image": "/assets/images/products/solar-water-heater-thermosol-1.png",
+      "images": [
+        {
+          "url": "/assets/images/products/solar-water-heater-thermosol-1.png",
+          "alt": "Ngrohës uji diellor ThermoSol me kolektorë tubularë",
+          "primary": true
+        }
+      ]
+    }
+  ]
+}

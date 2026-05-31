@@ -1,0 +1,151 @@
+/* ═══════════════════════════════════════════════════════════════
+   WHY US — feature list + logo visual
+═══════════════════════════════════════════════════════════════ */
+
+#why { background: var(--bg); }
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.why-desc { margin-bottom: 24px; }
+
+/* ── Right: logo visual ────────────────────────────────────── */
+.why-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+.why-logo-bg {
+  width: 380px; height: 300px; border-radius: var(--rlg);
+  background: linear-gradient(135deg, var(--bg2), var(--bg3));
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 24px;
+}
+.why-logo-bg::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(201,168,76,.06) 0%, transparent 65%);
+}
+.why-logo-real {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 12px 24px rgba(0,0,0,.18));
+}
+.uae-card {
+  width: min(420px, 100%);
+  min-height: 330px;
+  border-radius: var(--rlg);
+  border: 1px solid rgba(201,168,76,.32);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(201,168,76,.22), transparent 32%),
+    linear-gradient(145deg, #0D1526, #17233A 58%, #263B55);
+  color: #fff;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(13,21,38,.22);
+}
+.uae-card::before {
+  content: "";
+  position: absolute;
+  inset: auto -40px -70px auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,.22);
+}
+.uae-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+}
+.uae-card-top span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold2);
+}
+.uae-card-top strong {
+  max-width: 180px;
+  text-align: right;
+  font: 800 13px/1.35 'Plus Jakarta Sans', sans-serif;
+  color: rgba(255,255,255,.9);
+}
+.uae-mark {
+  position: relative;
+  z-index: 1;
+  margin: 54px 0 42px;
+  font: 800 clamp(58px, 8vw, 96px)/.85 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 4px;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(201,168,76,.72);
+  text-shadow: 0 18px 42px rgba(0,0,0,.28);
+}
+.uae-stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.uae-stats div {
+  min-height: 88px;
+  border-radius: var(--rsm);
+  border: 1px solid rgba(255,255,255,.13);
+  background: rgba(255,255,255,.08);
+  padding: 12px;
+}
+.uae-stats strong {
+  display: block;
+  font: 800 18px/1.1 'Plus Jakarta Sans', sans-serif;
+  color: var(--gold2);
+  margin-bottom: 6px;
+}
+.uae-stats span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(255,255,255,.68);
+}
+
+/* ── Left: feature list ────────────────────────────────────── */
+.why-features { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.wf-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 18px; border-radius: var(--rmd);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  transition: border-color .2s, background .2s;
+}
+.wf-item:hover { border-color: rgba(201,168,76,.3); background: #FFFDF5; }
+.wf-icon {
+  width: 40px; height: 40px; border-radius: var(--rsm);
+  background: rgba(201,168,76,.08);
+  border: 1px solid rgba(201,168,76,.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.wf-icon { color: var(--gold); }
+.wf-icon .ic { width: 20px; height: 20px; }
+.wf-text h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.wf-text p  { font-size: 13px; color: var(--text2); line-height: 1.55; }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .why-grid   { grid-template-columns: 1fr; gap: 32px; }
+  .why-visual { display: flex; justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .uae-card { min-height: 300px; padding: 22px; }
+  .uae-stats { grid-template-columns: 1fr; }
+  .uae-stats div { min-height: auto; }
+}
+
+/* ── RTL ────────────────────────────────────────────────────── */
+[dir="rtl"] .why-grid { direction: rtl; }

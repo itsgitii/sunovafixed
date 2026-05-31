@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#0D1526"/>
+  <title>Produkti · SUNOVA</title>
+
+  <!-- Per-product meta is injected by JS once we know the product -->
+  <meta name="description" content="Detaje produkti SUNOVA."/>
+  <link rel="canonical" href="https://sunova.al/products"/>
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+  <link rel="apple-touch-icon" href="/assets/sunova-logo-photoroom.png"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="/css/base.css"/>
+  <link rel="stylesheet" href="/css/nav.css"/>
+  <link rel="stylesheet" href="/css/footer.css?v=20260531-social"/>
+  <link rel="stylesheet" href="/css/legal.css"/>
+  <link rel="stylesheet" href="/css/comfort.css"/>
+  <link rel="stylesheet" href="/css/mobile-center.css"/>
+  <link rel="stylesheet" href="/css/product-detail.css?v=20260531-fullphoto"/>
+</head>
+<body class="product-page">
+
+<div id="scroll-progress"></div>
+<div class="cur"      id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- ════════════════════════════════════════════════════════════
+     NAV (mirrors products.html for consistency)
+════════════════════════════════════════════════════════════ -->
+<nav id="mainNav">
+  <a href="/" class="nav-logo-wrap">
+    <img class="real-logo" src="/assets/sunova-logo-photoroom.png" alt="SUNOVA"/>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/products" data-i18n="nav.products">Produktet</a></li>
+    <li><a href="/#why"     data-i18n="nav.whyus">Pse ne</a></li>
+    <li><a href="/#process" data-i18n="nav.process">Procesi</a></li>
+    <li><a href="/#testi"   data-i18n="nav.clients">Klientët</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:+355000000000" class="nav-phone">+355 00 000 000</a>
+    <div class="lang-switcher" id="langSwitcher">
+      <button class="lang-btn" id="langBtn">
+        <span id="langCode">SQ</span> ▾
+      </button>
+      <div class="lang-dropdown" id="langDropdown">
+        <button class="lang-opt active" data-lang="sq" onclick="setLang('sq')">SQ Shqip</button>
+        <button class="lang-opt" data-lang="en" onclick="setLang('en')">EN English</button>
+      </div>
+    </div>
+    <a href="/#contact" class="nav-cta-btn" data-i18n="nav.cta">Bli tani</a>
+  </div>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Hap menynë" aria-expanded="false" aria-controls="navMobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<nav class="nav-mobile-menu" id="navMobileMenu" hidden>
+  <a href="/products">Produktet</a>
+  <a href="/#why">Pse ne</a>
+  <a href="/#process">Procesi</a>
+  <a href="/#testi">Klientët</a>
+  <a href="tel:+355000000000">+355 00 000 000</a>
+  <a href="/#contact" class="nav-mobile-cta">Bli tani</a>
+</nav>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PRODUCT DETAIL (rendered by js/modules/product-detail.js)
+════════════════════════════════════════════════════════════ -->
+<main class="pd-shell">
+
+  <!-- Breadcrumb -->
+  <nav class="pd-crumbs" aria-label="Breadcrumb">
+    <a href="/">Ballina</a>
+    <span class="sep">/</span>
+    <a href="/products">Produktet</a>
+    <span class="sep">/</span>
+    <span class="here" id="pd-crumb-name">…</span>
+  </nav>
+
+  <!-- Skeleton while loading; replaced by JS -->
+  <article class="pd" id="pd-root">
+    <div class="pd-skeleton">Po ngarkohet produkti…</div>
+  </article>
+
+</main>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     CONTACT MODAL — opened by the "Bli tani" button on the page.
+     Prefills the product field with this product's name.
+════════════════════════════════════════════════════════════ -->
+<div class="pd-modal" id="pdModal" hidden aria-hidden="true">
+  <div class="pd-modal-backdrop" data-pd-close></div>
+  <div class="pd-modal-panel" role="dialog" aria-modal="true" aria-labelledby="pdModalTitle">
+    <button class="pd-modal-close" type="button" data-pd-close aria-label="Mbyll">×</button>
+    <p class="pd-modal-kicker">Kërkesë për informacion</p>
+    <h2 id="pdModalTitle">Bli tani</h2>
+    <p class="pd-modal-sub" id="pdModalSub">Plotësonini formularin dhe një ekspert do t’ju kontaktojë brenda 2 orësh.</p>
+
+    <form id="pdForm" novalidate>
+      <input type="hidden" name="product" id="pdFormProduct" value=""/>
+
+      <div class="pd-fg"><label>Emri *</label><input name="name"  type="text"  required maxlength="120" placeholder="Artan Kelmendi"/></div>
+      <div class="pd-fg pd-row">
+        <div><label>Telefon *</label><input name="phone" type="tel"   required maxlength="40"  placeholder="+355 69 000 000"/></div>
+        <div><label>Email</label>   <input name="email" type="email"          maxlength="160" placeholder="artan@email.com"/></div>
+      </div>
+      <div class="pd-fg"><label>Mesazh</label><textarea name="message" rows="3" maxlength="2000" placeholder="Pyetje, kërkesa specifike ose sasi…"></textarea></div>
+
+      <button type="submit" class="pd-submit" id="pdSubmit">Dërgo kërkesën</button>
+      <p class="pd-form-note">Të dhënat tuaja janë të sigurta. Nuk dërgojmë mesazhe të padëshiruara.</p>
+    </form>
+  </div>
+</div>
+
+
+<!-- Footer (re-used from index) -->
+<footer>
+  <div class="ftop">
+    <div class="fbrand">
+      <div class="flogo-wrap"><img class="footer-logo-real" src="/assets/sunova-logo-photoroom.png" alt="SUNOVA"/></div>
+      <p>SUNOVA, lider shqiptar në energji diellore.</p>
+      <div class="fsoc">
+        <a href="#" class="sb" aria-label="Facebook"><img class="ic" src="/assets/svg/facebook-svgrepo-com.svg" alt=""></a>
+        <a href="#" class="sb" aria-label="LinkedIn"><img class="ic" src="/assets/svg/linkedin-svgrepo-com.svg" alt=""></a>
+        <a href="#" class="sb" aria-label="Instagram"><img class="ic" src="/assets/svg/instagram-svgrepo-com.svg" alt=""></a>
+        <a href="#" class="sb" aria-label="YouTube"><img class="ic" src="/assets/svg/youtube-svgrepo-com.svg" alt=""></a>
+      </div>
+    </div>
+    <div class="fc">
+      <h4>Produktet</h4>
+      <ul class="fl">
+        <li><a href="/products">Të gjitha produktet</a></li>
+        <li><a href="/#contact">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Kompania</h4>
+      <ul class="fl">
+        <li><a href="/#euroalba">Rreth nesh</a></li>
+        <li><a href="/#why">Pse ne</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Kontakt</h4>
+      <ul class="fl">
+        <li><a href="tel:+355000000000">+355 00 000 000</a></li>
+        <li><a href="mailto:info@sunova.al">info@sunova.al</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>&copy; 2026 <span>SUNOVA</span>. Të gjitha të drejtat e rezervuara.</p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="/js/i18n/dictionary.js"></script>
+<script src="/js/i18n/lang-switcher.js"></script>
+<script src="/js/modules/scroll-progress.js"></script>
+<script src="/js/modules/cursor.js"></script>
+<script src="/js/modules/navigation.js"></script>
+<script src="/js/modules/interactions.js"></script>
+<script src="/js/modules/product-detail.js?v=20260531-fullphoto"></script>
+</body>
+</html>

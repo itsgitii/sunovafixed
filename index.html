@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SUNOVA — Energji diellore për familjen tuaj</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- ╔════════════════════════════════════════════════════════╗
+       ║  STYLES — modular files in css/. Order matters:        ║
+       ║    base → components → comfort overrides → responsive  ║
+       ╚════════════════════════════════════════════════════════╝ -->
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/nav.css"/>
+  <link rel="stylesheet" href="css/hero.css"/>
+  <link rel="stylesheet" href="css/bands.css"/>
+  <link rel="stylesheet" href="css/products.css?v=20260531-productview"/>
+  <link rel="stylesheet" href="css/euroalba.css"/>
+  <link rel="stylesheet" href="css/why.css?v=20260531-uae"/>
+  <link rel="stylesheet" href="css/process.css"/>
+  <link rel="stylesheet" href="css/testimonials.css"/>
+  <link rel="stylesheet" href="css/contact.css"/>
+  <link rel="stylesheet" href="css/footer.css?v=20260531-social"/>
+  <link rel="stylesheet" href="css/legal.css"/>
+  <link rel="stylesheet" href="css/comfort.css"/>
+  <link rel="stylesheet" href="css/mobile-center.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     SCROLL PROGRESS BAR  (gold line at very top)
+════════════════════════════════════════════════════════════ -->
+<div id="scroll-progress"></div>
+
+<!-- ════════════════════════════════════════════════════════════
+     CUSTOM CURSOR  (desktop only — hidden on touch devices)
+════════════════════════════════════════════════════════════ -->
+<div class="cur"     id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════════════════ -->
+<nav id="mainNav">
+  <!-- Logo -->
+  <a href="#" class="nav-logo-wrap">
+    <img class="real-logo" src="assets/sunova-logo-photoroom.png" alt="SUNOVA - Powering a Brighter Tomorrow"/>
+  </a>
+
+  <!-- Desktop links -->
+  <ul class="nav-links">
+    <li><a href="#products" data-i18n="nav.products">Produktet</a></li>
+    <li><a href="#why" data-i18n="nav.whyus">Pse ne</a></li>
+    <li><a href="#process" data-i18n="nav.process">Procesi</a></li>
+    <li><a href="#testi" data-i18n="nav.clients">Klientët</a></li>
+  </ul>
+
+  <!-- Desktop right actions -->
+  <div class="nav-right">
+    <a href="tel:+355000000000" class="nav-phone">📞 +355 00 000 000</a>
+    <!-- Language switcher -->
+    <div class="lang-switcher" id="langSwitcher">
+      <button class="lang-btn" id="langBtn">
+        <img class="ic" src="assets/svg/language-svgrepo-com.svg" alt="">
+        <span id="langCode">SQ</span> ▾
+      </button>
+      <div class="lang-dropdown" id="langDropdown">
+        <button class="lang-opt active" data-lang="sq" onclick="setLang('sq')">🇦🇱 Shqip</button>
+        <button class="lang-opt" data-lang="en" onclick="setLang('en')">🇬🇧 English</button>
+        <button class="lang-opt" data-lang="it" onclick="setLang('it')">🇮🇹 Italiano</button>
+        <button class="lang-opt" data-lang="de" onclick="setLang('de')">🇩🇪 Deutsch</button>
+        <button class="lang-opt" data-lang="fr" onclick="setLang('fr')">🇫🇷 Français</button>
+        <button class="lang-opt" data-lang="ar" onclick="setLang('ar')">🇸🇦 العربية</button>
+        <button class="lang-opt" data-lang="es" onclick="setLang('es')">🇪🇸 Español</button>
+      </div>
+    </div>
+    <a href="#contact" class="nav-cta-btn" data-i18n="nav.cta">Bli tani</a>
+  </div>
+
+  <!-- Hamburger (mobile/tablet) -->
+  <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile drawer menu -->
+<nav class="nav-mobile-menu" id="navMobileMenu" hidden>
+  <a href="#products" data-i18n="nav.products"><img class="ic" src="assets/svg/solar-battery-4-svgrepo-com.svg" alt=""> Produktet</a>
+  <a href="#why" data-i18n="nav.whyus"><img class="ic" src="assets/svg/star-svgrepo-com.svg" alt=""> Pse ne</a>
+  <a href="#process" data-i18n="nav.process">🔧 Procesi</a>
+  <a href="#testi" data-i18n="nav.clients">💬 Klientët</a>
+  <a href="tel:+355000000000">📞 +355 00 000 000</a>
+  <a href="#contact" class="nav-mobile-cta" data-i18n="nav.cta"><img class="ic" src="assets/svg/energy-saving-light-bulb-svgrepo-com.svg" alt=""> Bli tani</a>
+</nav>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════════════════ -->
+<section id="hero" style="padding:0">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-radial"></div>
+  <div class="hero-scan"></div>
+
+  <div class="hero-content">
+    <!-- Left: text -->
+    <div class="hero-left">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        <span data-i18n="hero.tag">Nr. 1 në Shqipëri &mdash; që nga viti 2024</span>
+      </div>
+      <h1 class="htitle" data-i18n="hero.title">
+        Energji diellore<br/>
+        <span class="gold-word">Premium</span><br/>
+        për familjen tuaj
+      </h1>
+      <p class="hero-desc" data-i18n="hero.desc">
+        Panele fotovoltaike, dushe diellore dhe sisteme të plota me inoks cilësor.
+        Ulni faturën e energjisë deri në 95% që nga dita e parë.
+      </p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary" data-i18n="hero.cta1">
+          <img class="ic" src="assets/svg/energy-saving-light-bulb-svgrepo-com.svg" alt=""> Shfleto produktet
+        </a>
+        <a href="#contact"  class="btn-outline-white" data-i18n="hero.cta2">Na telefono për ofertën</a>
+      </div>
+      <div class="hero-trust">
+        <div class="htrust-item">
+          <span class="htrust-icon"><img class="ic" src="assets/svg/shield-alt-1-svgrepo-com.svg" alt=""></span>
+          <span data-i18n="trust.warranty">Garanci 25 vjet</span>
+        </div>
+        <div class="htrust-sep"></div>
+        <div class="htrust-item">
+          <span class="htrust-icon">✅</span>
+          <span data-i18n="trust.iso">Certifikuar ISO</span>
+        </div>
+        <div class="htrust-sep"></div>
+        <div class="htrust-item">
+          <span class="htrust-icon"><img class="ic" src="assets/svg/energy-saving-light-bulb-svgrepo-com.svg" alt=""></span>
+          <span data-i18n="trust.install">Montim brenda 48 orësh</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: logo -->
+    <div class="hero-right">
+      <div class="logo-glow-ring"></div>
+      <img class="sunova-logo-real" src="assets/sunova-logo-photoroom.png" alt="SUNOVA - Powering a Brighter Tomorrow"/>
+      <div class="hero-badge-row">
+        <div class="hero-badge"><div class="bnum">500+</div><div class="blbl" data-i18n="badge.projects">Projekte</div></div>
+        <div class="hero-badge"><div class="bnum">98%</div><div class="blbl" data-i18n="badge.satisfaction">Kënaqësi</div></div>
+        <div class="hero-badge"><div class="bnum">25 vjet</div><div class="blbl" data-i18n="badge.warranty">Garanci</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     SERVICE ICONS BAR
+════════════════════════════════════════════════════════════ -->
+<div class="services-bar">
+  <div class="svc-item">
+    <span class="svc-icon"><img class="ic" src="assets/svg/solar-battery-4-svgrepo-com.svg" alt=""></span>
+    <div class="svc-text"><span class="svc-name" data-i18n="svc1.name">Energji diellore</span><span class="svc-sub" data-i18n="svc1.sub">Panele fotovoltaike</span></div>
+  </div>
+  <div class="svc-item">
+    <span class="svc-icon">🚿</span>
+    <div class="svc-text"><span class="svc-name" data-i18n="svc2.name">Dushe diellore</span><span class="svc-sub" data-i18n="svc2.sub">Dushe diellore prej inoksi</span></div>
+  </div>
+  <div class="svc-item">
+    <span class="svc-icon"><img class="ic" src="assets/svg/energy-saving-light-bulb-svgrepo-com.svg" alt=""></span>
+    <div class="svc-text"><span class="svc-name" data-i18n="svc3.name">Energji e pastër</span><span class="svc-sub" data-i18n="svc3.sub">Zero emetime</span></div>
+  </div>
+  <div class="svc-item">
+    <span class="svc-icon"><img class="ic" src="assets/svg/green1-svgrepo-com.svg" alt=""></span>
+    <div class="svc-text"><span class="svc-name" data-i18n="svc4.name">E ardhme e qëndrueshme</span><span class="svc-sub" data-i18n="svc4.sub">Zgjidhje për 25 vjet</span></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     MARQUEE TICKER
+════════════════════════════════════════════════════════════ -->
+<div class="marquee-band">
+  <div class="minner">
+    <div class="mi">Energji diellore<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Dushe diellore premium<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Panele fotovoltaike<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Inoks 316L<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Montim brenda 48 orësh<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Certifikuar ISO<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Garanci 25 vjet<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Inverterë inteligjentë<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <!-- Duplicate for seamless loop -->
+    <div class="mi">Energji diellore<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Dushe diellore premium<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Panele fotovoltaike<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Inoks 316L<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Montim brenda 48 orësh<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Certifikuar ISO<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Garanci 25 vjet<span class="mi-dot" style="margin-left:14px">◆</span></div>
+    <div class="mi">Inverterë inteligjentë<span class="mi-dot" style="margin-left:14px">◆</span></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     TRUST / STATS BAR
+════════════════════════════════════════════════════════════ -->
+<section id="trust" style="padding:60px">
+  <div class="trust-grid rv">
+    <div class="trust-cell">
+      <div class="trust-icon"><img class="ic" src="assets/svg/home-svgrepo-com.svg" alt=""></div>
+      <div class="trust-num"><span class="counter" data-t="500">0</span><span class="unit">+</span></div>
+      <div class="trust-lbl" data-i18n="stat.projects">Projekte</div>
+    </div>
+    <div class="trust-cell">
+      <div class="trust-icon"><img class="ic" src="assets/svg/star-svgrepo-com.svg" alt=""></div>
+      <div class="trust-num"><span class="counter" data-t="98">0</span><span class="unit">%</span></div>
+      <div class="trust-lbl" data-i18n="stat.satisfaction">Kënaqësi</div>
+    </div>
+    <div class="trust-cell">
+      <div class="trust-icon"><img class="ic" src="assets/svg/energy-saving-light-bulb-svgrepo-com.svg" alt=""></div>
+      <div class="trust-num"><span class="counter" data-t="12">0</span><span class="unit">MW</span></div>
+      <div class="trust-lbl" data-i18n="stat.energy">Energji e instaluar</div>
+    </div>
+    <div class="trust-cell">
+      <div class="trust-icon"><img class="ic" src="assets/svg/shield-alt-1-svgrepo-com.svg" alt=""></div>
+      <div class="trust-num">25<span class="unit">yr</span></div>
+      <div class="trust-lbl" data-i18n="stat.warranty">Garanci për panelet</div>
+    </div>
+  </div>
+</section>
+
+<!-- ✦ Section divider -->
+<div class="sec-div"><div class="sec-div-gem">✦</div></div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     EUROALBA — Global Partnership Section
+════════════════════════════════════════════════════════════ -->
+<section id="euroalba">
+  <div class="euroalba-palace-bg"></div>
+  <div class="euroalba-grid"></div>
+  <div class="euroalba-glow"></div>
+
+  <div class="container" style="position:relative;z-index:2">
+
+    <!-- ① HEADER -->
+    <div class="ea-header rv" style="text-align:center;margin-bottom:56px">
+      <div class="euroalba-badge" style="justify-content:center;display:inline-flex">
+        <span class="euroalba-badge-dot"></span>
+        <span data-i18n="euroalba.tag">Partneri ynë global</span>
+      </div>
+      <h2 class="euroalba-title" data-i18n="euroalba.title" style="text-align:center;margin-top:18px">
+        Pjesë e <em>EuroAlba Holding</em>
+      </h2>
+      <p style="font-size:15px;color:rgba(255,255,255,.52);max-width:620px;margin:14px auto 0;line-height:1.85" data-i18n="euroalba.desc">
+        SUNOVA operon nën ombrellën e EuroAlba Holding Group — kompani ndërkombëtare me bazë në Abu Dhabi, Emiratet Arabe Unite. Me mbi 15 vjet eksperiencë në projektet presidenciale dhe luksoze, sjellim standardet me të larta botërore direkt në Shqipëri.
+      </p>
+    </div>
+
+    <!-- ② WHY CHOOSE US -->
+    <div class="why-cards" style="margin-bottom:80px">
+      <div class="why-card rv">
+        <div class="why-card-icon">🏆</div>
+        <h4 class="why-card-title" data-i18n="wc1.title">15+ Vjet Eksperiencë</h4>
+        <p class="why-card-desc" data-i18n="wc1.desc">Kemi ndërtuar dhe çertifikuar projekte presidenciale, hotele 5★ dhe universitete ndërkombëtare. Eksperienca jonë globale garanton rezultatin më të lartë.</p>
+      </div>
+      <div class="why-card rv d1">
+        <div class="why-card-icon">🇪🇺</div>
+        <h4 class="why-card-title" data-i18n="wc2.title">Standarte Europiane</h4>
+        <p class="why-card-desc" data-i18n="wc2.desc">Çdo produkt SUNOVA respekton direktivat europiane CE, ISO 9001 dhe standardet italiane të inoksit AISI 316L. Nga Shqipëria me cilësi botërore.</p>
+      </div>
+      <div class="why-card rv d2">
+        <div class="why-card-icon">👑</div>
+        <h4 class="why-card-title" data-i18n="wc3.title">Projektet Presidenciale</h4>
+        <p class="why-card-desc" data-i18n="wc3.desc">EuroAlba ka punuar për Pallatin Presidencial të Abu Dhabit — Qasr Al Watan. Ky standard i jashtëzakonshëm reflektohet në çdo sistem solar SUNOVA.</p>
+      </div>
+    </div>
+
+    <!-- ③ PALACE PHOTO + STATS -->
+    <div class="euroalba-top rv" style="margin-bottom:80px">
+
+      <!-- Left -->
+      <div class="euroalba-left">
+        <p class="stag" style="color:var(--gold)" data-i18n="ea.why.tag">Pse të Zgjidhni Ne</p>
+        <h3 class="euroalba-proj-title" style="margin-bottom:32px" data-i18n="ea.why.title">Eksperiencë Presidenciale.<br/>Standarte Europiane.</h3>
+        <div class="euroalba-stats">
+          <div class="euroalba-stat rv">
+            <div class="euroalba-stat-num">15+</div>
+            <div class="euroalba-stat-lbl" data-i18n="ea.stat1">Vite Eksperiencë</div>
+          </div>
+          <div class="euroalba-stat rv d1">
+            <div class="euroalba-stat-num">500+</div>
+            <div class="euroalba-stat-lbl" data-i18n="ea.stat2">Projekte Globale</div>
+          </div>
+          <div class="euroalba-stat rv d2">
+            <div class="euroalba-stat-num">15+</div>
+            <div class="euroalba-stat-lbl" data-i18n="ea.stat3">Vende në Botë</div>
+          </div>
+        </div>
+        <a href="https://euroalba.ae/" target="_blank" rel="noopener" class="euroalba-link" style="margin-top:32px" data-i18n="euroalba.link">
+          <img class="ic" src="assets/svg/language-svgrepo-com.svg" alt=""> euroalba.ae <span style="opacity:.5">→</span>
+        </a>
+      </div>
+
+      <!-- Right -->
+      <div class="euroalba-palace-card rv d2">
+
+      <!--PROJECT GRID-->
+       <div class="euroalba-proj-header rv">
+      <p class="stag" style="color:var(--gold)" data-i18n="ea.proj.tag">Projektet Tona të Shquara</p>
+      <h3 class="euroalba-proj-title" data-i18n="ea.proj.title">Punë të Kryera në Mbarë Botën</h3>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card rv">
+        <div class="proj-icon">🏛️</div>
+        <div class="proj-name">Qasr Al Watan</div>
+        <div class="proj-detail">Gold Leaf · Marble · Mosaic</div>
+        <div class="proj-loc">🇦🇪 UAE — Presidential Palace</div>
+      </div>
+      <div class="proj-card rv d1">
+        <div class="proj-icon">🏬</div>
+        <div class="proj-name">Reem Mall</div>
+        <div class="proj-detail">Interior · Snow Park</div>
+        <div class="proj-loc">🇦🇪 UAE — Abu Dhabi</div>
+      </div>
+      <div class="proj-card rv d1">
+        <div class="proj-icon">🎓</div>
+        <div class="proj-name">Khalifa University</div>
+        <div class="proj-detail">Electromechanical · Fit-out</div>
+        <div class="proj-loc">🇦🇪 UAE — Abu Dhabi</div>
+      </div>
+      <div class="proj-card rv d2">
+        <div class="proj-icon"><img class="ic" src="assets/svg/star-svgrepo-com.svg" alt=""></div>
+        <div class="proj-name">Rixos Premium</div>
+        <div class="proj-detail">Luxury Interior · MEP</div>
+        <div class="proj-loc">🇦🇪 UAE — Abu Dhabi</div>
+      </div>
+      <div class="proj-card rv d2">
+        <div class="proj-icon"><img class="ic" src="assets/svg/language-svgrepo-com.svg" alt=""></div>
+        <div class="proj-name">Dubai Expo 2020</div>
+        <div class="proj-detail">Kazakhstan Pavilion</div>
+        <div class="proj-loc">🇦🇪 UAE — Dubai</div>
+      </div>
+      <div class="proj-card rv d3">
+        <div class="proj-icon"><img class="ic" src="assets/svg/home-svgrepo-com.svg" alt=""></div>
+        <div class="proj-name">Villa Milan &amp; Florence</div>
+        <div class="proj-detail">Luxury Renovation</div>
+        <div class="proj-loc">🇮🇹 Italy</div>
+      </div>
+      <div class="proj-card rv d3">
+        <div class="proj-icon"><img class="ic" src="assets/svg/green1-svgrepo-com.svg" alt=""></div>
+        <div class="proj-name">Gjinar Resort</div>
+        <div class="proj-detail">Eco-Luxury Resort</div>
+        <div class="proj-loc">🇦🇱 Albania</div>
+      </div>
+      <div class="proj-card rv d3">
+        <div class="proj-icon">🏥</div>
+        <div class="proj-name">Koge University Hospital</div>
+        <div class="proj-detail">Medical Engineering</div>
+        <div class="proj-loc">🇩🇰 Denmark</div>
+      </div>
+    </div>
+    </div>
+</section>
+
+<!-- ✦ Section divider -->
+<div class="sec-div"><div class="sec-div-gem">✦</div></div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PRODUCTS
+════════════════════════════════════════════════════════════ -->
+<section id="products">
+  <div class="container">
+    <div class="prod-header rv">
+      <div>
+        <p class="stag" data-i18n="products.tag">Koleksioni ynë</p>
+        <h2 class="stit" data-i18n="products.title">Zgjidhni Produktin<br/>Tënd <em>Ideal</em></h2>
+      </div>
+      <a href="/products" class="prod-view-all">Shiko të gjitha →</a>
+    </div>
+
+    <div class="pgrid">
+
+      <!-- FEATURED - ProSeries Elite 10kW -->
+      <div class="pc feat rv">
+        <div class="pvis" style="--product-bg:url(assets/images/products/solar-panels-proseries-1.png)">
+          <img class="p-photo" src="assets/images/products/solar-panels-proseries-1.png" alt="Panele fotovoltaike SUNOVA ProSeries në çati vile pranë detit" loading="lazy">
+          <div class="pc-badge badge-gold"><img class="ic" src="assets/svg/star-svgrepo-com.svg" alt=""> Më i shituri</div>
+        </div>
+        <div class="pbody">
+          <p class="pcat">Sistem fotovoltaik</p>
+          <h3 class="pname">SUNOVA ProSeries<br/>Elite 10kW</h3>
+          <div class="special-offer">
+            Ofertë speciale: montim <strong>FALAS</strong> sot.
+          </div>
+          <p class="pdesc">Sistem i avancuar me panele monokristaline dhe inverter inteligjent. Strukturë 100% inoks detar, e përshtatur për klimën shqiptare.</p>
+          <div class="pspecs">
+            <div class="srow"><span class="k">Fuqia</span><span class="v">10 kWp</span></div>
+            <div class="srow"><span class="k">Efikasiteti</span><span class="v">22.3%</span></div>
+            <div class="srow"><span class="k">Materiali</span><span class="v">Inoks 316L</span></div>
+            <div class="srow"><span class="k">Garancia e panelit</span><span class="v">25 vjet</span></div>
+          </div>
+          <div class="pfoot">
+            <div class="pprice">
+              <span class="price-label">Çmimi fillon nga</span>
+              <span class="price-val">€4,200 <small>/ sistemi</small></span>
+            </div>
+            <div style="display:flex;gap:10px;flex-direction:column;align-items:flex-end">
+              <a href="#contact" class="btn-buy"><img class="ic" src="assets/svg/energy-saving-light-bulb-svgrepo-com.svg" alt=""> Bli tani</a>
+              <a href="#contact" class="btn-buy-outline">Na telefono për ofertën</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AquaNova Inox Pro 60L -->
+      <div class="pc rv d1">
+        <div class="pvis" style="--product-bg:url(assets/images/products/solar-shower-aquanova-1.png)">
+          <img class="p-photo" src="assets/images/products/solar-shower-aquanova-1.png" alt="Dush diellor AquaNova prej inoksi pranë pishinës" loading="lazy">
+          <div class="pc-badge badge-new">I ri</div>
+        </div>
+        <div class="pbody">
+          <p class="pcat">Dush diellor</p>
+          <h3 class="pname">AquaNova Inox Pro 60L</h3>
+          <p class="pdesc">Dush diellor me inoks AISI 304 dhe dizajn minimalist italian. Kapacitet 60 litra dhe ngrohje e shpejtë.</p>
+          <div class="pspecs">
+            <div class="srow"><span class="k">Kapaciteti</span><span class="v">60 litra</span></div>
+            <div class="srow"><span class="k">Materiali</span><span class="v">AISI 304</span></div>
+            <div class="srow"><span class="k">Temperatura</span><span class="v">deri në 65°C</span></div>
+          </div>
+          <div class="pfoot">
+            <div class="pprice">
+              <span class="price-label">Çmimi</span>
+              <span class="price-val">€380 <small>/ copë</small></span>
+            </div>
+            <a href="#contact" class="btn-buy">Bli tani</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PowerVault 10kWh -->
+      <div class="pc rv d1">
+        <div class="pvis" style="--product-bg:url(assets/images/products/battery-powervault-1.png)">
+          <img class="p-photo" src="assets/images/products/battery-powervault-1.png" alt="Akumulator energjie PowerVault i montuar në mur" loading="lazy">
+        </div>
+        <div class="pbody">
+          <p class="pcat">Akumulator energjie</p>
+          <h3 class="pname">PowerVault 10kWh</h3>
+          <p class="pdesc">Teknologji LiFePO4 me siguri të lartë dhe mbi 6,000 cikle karikimi. Ruani energjinë diellore për natën.</p>
+          <div class="pspecs">
+            <div class="srow"><span class="k">Kapaciteti</span><span class="v">10 kWh</span></div>
+            <div class="srow"><span class="k">Ciklet</span><span class="v">6,000+</span></div>
+            <div class="srow"><span class="k">Efikasiteti</span><span class="v">96%</span></div>
+          </div>
+          <div class="pfoot">
+            <div class="pprice">
+              <span class="price-label">Çmimi</span>
+              <span class="price-val">€2,800 <small>/ njësi</small></span>
+            </div>
+            <a href="#contact" class="btn-buy">Bli tani</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SmartWave Hybrid 8kW -->
+      <div class="pc rv d2">
+        <div class="pvis" style="--product-bg:url(assets/images/products/inverter-smartwave-1.png)">
+          <img class="p-photo" src="assets/images/products/inverter-smartwave-1.png" alt="Inverter hibrid SmartWave i instaluar në mur teknik" loading="lazy">
+        </div>
+        <div class="pbody">
+          <p class="pcat">Inverter hibrid</p>
+          <h3 class="pname">SmartWave Hybrid 8kW</h3>
+          <p class="pdesc">Inverter hibrid me WiFi dhe aplikacion të dedikuar. Monitorim në kohë reale nga telefoni.</p>
+          <div class="pspecs">
+            <div class="srow"><span class="k">Fuqia</span><span class="v">8 kW</span></div>
+            <div class="srow"><span class="k">Efikasiteti</span><span class="v">98.3%</span></div>
+            <div class="srow"><span class="k">Monitorimi</span><span class="v">Aplikacion / WiFi</span></div>
+          </div>
+          <div class="pfoot">
+            <div class="pprice">
+              <span class="price-label">Çmimi</span>
+              <span class="price-val">€1,200 <small>/ copë</small></span>
+            </div>
+            <a href="#contact" class="btn-buy">Bli tani</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ThermoSol 300L -->
+      <div class="pc rv d2">
+        <div class="pvis" style="--product-bg:url(assets/images/products/solar-water-heater-thermosol-1.png)">
+          <img class="p-photo" src="assets/images/products/solar-water-heater-thermosol-1.png" alt="Ngrohës uji diellor ThermoSol me kolektorë tubularë" loading="lazy">
+          <div class="pc-badge badge-gold">Premium</div>
+        </div>
+        <div class="pbody">
+          <p class="pcat">Ngrohës uji diellor</p>
+          <h3 class="pname">ThermoSol 300L</h3>
+          <p class="pdesc">Kolektorë tubularë nën presion me mbrojtje kundër ngrirjes. Ideal për shtëpi dhe hotele. 100% inoks.</p>
+          <div class="pspecs">
+            <div class="srow"><span class="k">Kapaciteti</span><span class="v">300 litra</span></div>
+            <div class="srow"><span class="k">Sistemi</span><span class="v">Nën presion</span></div>
+            <div class="srow"><span class="k">Materiali</span><span class="v">100% inoks</span></div>
+          </div>
+          <div class="pfoot">
+            <div class="pprice">
+              <span class="price-label">Çmimi</span>
+              <span class="price-val">€850 <small>/ sistemi</small></span>
+            </div>
+            <a href="#contact" class="btn-buy">Bli tani</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.pgrid -->
+  </div><!-- /.container -->
+</section>
+
+<!-- ✦ Section divider -->
+<div class="sec-div"><div class="sec-div-gem">✦</div></div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     WHY US
+════════════════════════════════════════════════════════════ -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="rv">
+        <p class="stag">Eksperienca jon&euml;</p>
+        <h2 class="stit">Nga Emiratet<br/><em>n&euml; Shqip&euml;ri</em></h2>
+        <p class="sdesc why-desc">
+          SUNOVA sjell n&euml; Shqip&euml;ri p&euml;rvoj&euml;n e EuroAlba Holding Group nga Abu Dhabi,
+          ku standardi i pun&euml;s &euml;sht&euml; provuar n&euml; projekte luksoze, institucionale dhe
+          me k&euml;rkesa t&euml; larta teknike.
+        </p>
+        <div class="why-features">
+          <div class="wf-item">
+            <div class="wf-icon"><img class="ic" src="assets/svg/star-svgrepo-com.svg" alt=""></div>
+            <div class="wf-text">
+              <h4>15+ vite eksperienc&euml; nd&euml;rkomb&euml;tare</h4>
+              <p>Eksperienc&euml; reale n&euml; tregun e Emirateve, me projekte ku cil&euml;sia, afatet dhe detaji jan&euml; thelb&euml;sore.</p>
+            </div>
+          </div>
+          <div class="wf-item">
+            <div class="wf-icon"><img class="ic" src="assets/svg/shield-alt-1-svgrepo-com.svg" alt=""></div>
+            <div class="wf-text">
+              <h4>Standarde nga Abu Dhabi</h4>
+              <p>Model pune i bazuar n&euml; disiplin&euml; projekti, kontroll teknik dhe materiale t&euml; zgjedhura p&euml;r p&euml;rdorim afatgjat&euml;.</p>
+            </div>
+          </div>
+          <div class="wf-item">
+            <div class="wf-icon"><img class="ic" src="assets/svg/home-svgrepo-com.svg" alt=""></div>
+            <div class="wf-text">
+              <h4>Projekte luksoze dhe institucionale</h4>
+              <p>P&euml;rvoja nga vila, hotele dhe ambiente premium na ndihmon t&euml; japim zgjidhje t&euml; pastra, elegante dhe t&euml; sigurta.</p>
+            </div>
+          </div>
+          <div class="wf-item">
+            <div class="wf-icon"><img class="ic" src="assets/svg/green1-svgrepo-com.svg" alt=""></div>
+            <div class="wf-text">
+              <h4>Zbatim lokal me mend&euml;si globale</h4>
+              <p>N&euml; Shqip&euml;ri sjellim t&euml; nj&euml;jtin kujdes: matje t&euml; sakt&euml;, montim korrekt dhe sh&euml;rbim pas instalimit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual rv d2">
+        <div class="uae-card">
+          <div class="uae-card-top">
+            <span>Abu Dhabi</span>
+            <strong>EuroAlba Holding Group</strong>
+          </div>
+          <div class="uae-mark">UAE</div>
+          <div class="uae-stats">
+            <div><strong>15+</strong><span>vite eksperienc&euml;</span></div>
+            <div><strong>Premium</strong><span>standarde zbatimi</span></div>
+            <div><strong>AL</strong><span>zgjidhje p&euml;r Shqip&euml;ri</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✦ Section divider (dark) -->
+<div class="sec-div dark" style="background:var(--bg2)"><div class="sec-div-gem">✦</div></div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PROCESS STEPS
+════════════════════════════════════════════════════════════ -->
+<section id="process">
+  <div class="container">
+    <div class="rv" style="text-align:center;max-width:600px;margin:0 auto">
+      <p class="stag" style="justify-content:center" data-i18n="process.tag">Si funksionon</p>
+      <h2 class="stit" style="text-align:center" data-i18n="process.title">4 Hapa deri te<br/><em>Energjia e Lirë</em></h2>
+    </div>
+    <div class="proc-steps">
+      <div class="pstep rv">
+        <div class="snum">01</div>
+        <div>
+          <div class="stitle" data-i18n="step1.title">Konsulta Falas</div>
+          <p class="sdesc2" data-i18n="step1.desc">Analizojmë nevojat tuaja. Nuk pagoni asgjë, nuk detyroheni asgjë.</p>
+        </div>
+      </div>
+      <div class="pstep rv d1">
+        <div class="snum">02</div>
+        <div>
+          <div class="stitle" data-i18n="step2.title">Ofertë dhe projektim</div>
+          <p class="sdesc2" data-i18n="step2.desc">Përgatisim planin teknik dhe një ofertë të qartë për pronën tuaj.</p>
+        </div>
+      </div>
+      <div class="pstep rv d2">
+        <div class="snum">03</div>
+        <div>
+          <div class="stitle" data-i18n="step3.title">Montim profesional</div>
+          <p class="sdesc2" data-i18n="step3.desc">Instalim brenda 48 orësh nga teknikë të certifikuar.</p>
+        </div>
+      </div>
+      <div class="pstep rv d3">
+        <div class="snum">04</div>
+        <div>
+          <div class="stitle" data-i18n="step4.title">Kurseni çdo muaj</div>
+          <p class="sdesc2" data-i18n="step4.desc">Nga dita e parë, ulni faturën deri në 95%. Investimi zakonisht kthehet brenda 3-4 viteve.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✦ Section divider -->
+<div class="sec-div"><div class="sec-div-gem">✦</div></div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════════════════════ -->
+<section id="testi" style="padding:100px 0">
+  <div class="testi-header rv">
+    <p class="stag" data-i18n="testi.tag">Klientët tanë</p>
+    <h2 class="stit" data-i18n="testi.title">500+ Familje Kursejnë<br/><em>me SUNOVA</em></h2>
+  </div>
+  <div class="ttr rv">
+    <div class="tsl">
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Vendosa panelet SUNOVA. Fatura u ul me 95%. Cilësia e inoksit është supreme &mdash; asnjë ndryshk, asnjë problem."</p>
+        <div class="tc-auth"><div class="tc-av">A</div><div><div class="tc-name">Artan Kelmendi</div><div class="tc-role">Tiranë &mdash; Sistem 10kW</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Dusha AquaNova &mdash; çmim fantastik dhe cilësi europiane. Ekipi SUNOVA instali brenda 4 orëve. Profesionistë të vërtetë!"</p>
+        <div class="tc-auth"><div class="tc-av">M</div><div><div class="tc-name">Mirela Hoxha</div><div class="tc-role">Durrës &mdash; Dush Diellor</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"100% të pavarur nga rrjeti. SUNOVA kursen €200/muaj për familjen time. Investimi u kthye brenda 3 viteve!"</p>
+        <div class="tc-auth"><div class="tc-av">B</div><div><div class="tc-name">Besnik Gjoka</div><div class="tc-role">Shkodër &mdash; Sistem + Baterë</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Hoteli ynë instaloi 50 dushe SUNOVA. Kursim 70% në energji termike. Inoksi duket si i ri edhe pas 2 vitesh."</p>
+        <div class="tc-auth"><div class="tc-av">E</div><div><div class="tc-name">Erion Mema</div><div class="tc-role">Sarandë &mdash; Hotelier</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"ThermoSol 300L &mdash; uji i nxehtë çdo ditë pa paguar asgjë. Investimi u kthye brenda 14 muajve!"</p>
+        <div class="tc-auth"><div class="tc-av">L</div><div><div class="tc-name">Lulzim Brahimi</div><div class="tc-role">Korçë &mdash; Ngrohës 300L</div></div></div>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Vendosa panelet SUNOVA. Fatura u ul me 95%. Cilësia e inoksit është supreme &mdash; asnjë ndryshk, asnjë problem."</p>
+        <div class="tc-auth"><div class="tc-av">A</div><div><div class="tc-name">Artan Kelmendi</div><div class="tc-role">Tiranë &mdash; Sistem 10kW</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Dusha AquaNova &mdash; çmim fantastik dhe cilësi europiane. Ekipi SUNOVA instali brenda 4 orëve. Profesionistë të vërtetë!"</p>
+        <div class="tc-auth"><div class="tc-av">M</div><div><div class="tc-name">Mirela Hoxha</div><div class="tc-role">Durrës &mdash; Dush Diellor</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"100% të pavarur nga rrjeti. SUNOVA kursen €200/muaj për familjen time. Investimi u kthye brenda 3 viteve!"</p>
+        <div class="tc-auth"><div class="tc-av">B</div><div><div class="tc-name">Besnik Gjoka</div><div class="tc-role">Shkodër &mdash; Sistem + Baterë</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"Hoteli ynë instaloi 50 dushe SUNOVA. Kursim 70% në energji termike. Inoksi duket si i ri edhe pas 2 vitesh."</p>
+        <div class="tc-auth"><div class="tc-av">E</div><div><div class="tc-name">Erion Mema</div><div class="tc-role">Sarandë &mdash; Hotelier</div></div></div>
+      </div>
+      <div class="tc">
+        <div class="tc-stars">★★★★★</div>
+        <p class="tc-text">"ThermoSol 300L &mdash; uji i nxehtë çdo ditë pa paguar asgjë. Investimi u kthye brenda 14 muajve!"</p>
+        <div class="tc-auth"><div class="tc-av">L</div><div><div class="tc-name">Lulzim Brahimi</div><div class="tc-role">Korçë &mdash; Ngrohës 300L</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     CTA BAND
+════════════════════════════════════════════════════════════ -->
+<div id="ctab">
+  <div class="rv">
+    <p class="ctab-tag" data-i18n="cta.tag">
+      <img class="ic" src="assets/svg/solar-battery-4-svgrepo-com.svg" alt=""> Ofertë e Kufizuar
+    </p>
+    <h2 class="ctab-title" data-i18n="cta.title">Filloni sot dhe përfitoni<br/><em>Montimin Falas</em></h2>
+    <div class="ctab-offer">
+      📅 Oferta skadon <span>31 Maj 2026</span> &mdash; Kanë mbetur vetëm <span>12 vende</span>!
+    </div>
+    <div class="ctab-actions">
+      <a href="#contact" class="btn-primary" style="font-size:15px;padding:17px 40px" data-i18n="cta.cta1">
+        <img class="ic" src="assets/svg/energy-saving-light-bulb-svgrepo-com.svg" alt=""> Bli tani dhe kurse
+      </a>
+      <a href="tel:+355000000000" class="btn-outline-white" style="font-size:15px;padding:17px 36px" data-i18n="cta.cta2">📞 Na telefononi falas</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     CONTACT & ORDER FORM
+════════════════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="cw">
+      <!-- Left: info -->
+      <div class="rv">
+        <div class="ci">
+          <p class="stag" data-i18n="contact.tag">Porosit tani</p>
+          <h2 data-i18n="contact.title">Kërko ofertën<br/>Tënde <em>Falas</em></h2>
+          <p data-i18n="contact.desc">Ekipi ynë i ekspertëve ju ndihmon të zgjidhni sistemin e duhur. Konsulta është 100% falas, pa asnjë detyrim.</p>
+          <div class="citems">
+            <div class="cit"><div class="cion">📍</div><div><div class="clbl">Adresa</div><div class="cval">Tiranë, Shqipëri</div></div></div>
+            <div class="cit"><div class="cion">📞</div><div><div class="clbl">Telefon</div><div class="cval">+355 00 000 0000</div></div></div>
+            <div class="cit"><div class="cion">✉️</div><div><div class="clbl">Email</div><div class="cval">info@sunova.al</div></div></div>
+            <div class="cit"><div class="cion">🕐</div><div><div class="clbl">Orari</div><div class="cval">E Hënë – E Shtunë: 08:00 – 18:00</div></div></div>
+          </div>
+          <div class="contact-offers">
+            <div class="contact-offers-title">🎁 Oferta Aktuale</div>
+            <ul class="contact-offers-list">
+              <li><span class="check">✓</span> Montim FALAS (kursë deri €400)</li>
+              <li><span class="check">✓</span> Inspektim falas i pronës</li>
+              <li><span class="check">✓</span> Monitorim falas me aplikacion për 1 vit</li>
+              <li><span class="check">✓</span> Pagesë me këste 0% interes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="cform rv d2">
+        <div class="cform-title" data-i18n="form.title">Kërko ofertën Tënde</div>
+        <div class="cform-sub" data-i18n="form.sub">Përgjigjemi brenda 2 orëve</div>
+        <form onsubmit="sf(event)">
+          <div class="fgr">
+            <div class="fg"><label data-i18n="form.name">Emri</label><input type="text" placeholder="Artan Kelmendi" data-i18n-ph="form.name.ph" required/></div>
+            <div class="fg"><label data-i18n="form.phone">Telefoni</label><input type="tel" placeholder="+355 69 000 000" required/></div>
+          </div>
+          <div class="fg"><label data-i18n="form.email">Email</label><input type="email" placeholder="artan@email.com"/></div>
+          <div class="fg">
+            <label data-i18n="form.product">Produkti</label>
+            <select>
+              <option value="" data-i18n="form.select">Zgjidh produktin...</option>
+              <option>Sistem fotovoltaik 10kW &mdash; €4,200</option>
+              <option>Dush diellor inoks 60L &mdash; €380</option>
+              <option>Akumulator 10kWh &mdash; €2,800</option>
+              <option>Ngrohës Uji 300L &mdash; €850</option>
+              <option>Inverter Hibrid 8kW &mdash; €1,200</option>
+              <option>Paketë e plotë (Sistem + Baterë)</option>
+            </select>
+          </div>
+          <div class="fg"><label data-i18n="form.message">Mesazhi</label><textarea placeholder="Na tregoni për pronën tuaj dhe nevojat energjetike..." data-i18n-ph="form.message.ph"></textarea></div>
+          <button type="submit" class="bsub" data-i18n="contact.submit">
+            <img class="ic" src="assets/svg/energy-saving-light-bulb-svgrepo-com.svg" alt=""> Dërgo kërkesën për ofertë
+          </button>
+          <div class="form-guarantee">🔒 Të dhënat tuaja janë të sigurta. Nuk dërgojmë mesazhe të padëshiruara.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="ftop">
+    <!-- Brand -->
+    <div class="fbrand">
+      <div class="flogo-wrap">
+        <img class="footer-logo-real" src="assets/sunova-logo-photoroom.png" alt="SUNOVA - Powering a Brighter Tomorrow"/>
+        <span class="flogo-main">SUNOVA</span>
+      </div>
+      <p>Powering a Brighter Tomorrow &mdash; lider shqiptar në energji diellore dhe produkte premium inoks.</p>
+      <div class="fsoc">
+        <a href="#" class="sb" aria-label="Facebook"><img class="ic" src="assets/svg/facebook-svgrepo-com.svg" alt="Facebook"></a>
+        <a href="#" class="sb" aria-label="LinkedIn"><img class="ic" src="assets/svg/linkedin-svgrepo-com.svg" alt="LinkedIn"></a>
+        <a href="#" class="sb" aria-label="Instagram"><img class="ic" src="assets/svg/instagram-svgrepo-com.svg" alt="Instagram"></a>
+        <a href="#" class="sb" aria-label="YouTube"><img class="ic" src="assets/svg/youtube-svgrepo-com.svg" alt="YouTube"></a>
+      </div>
+    </div>
+
+    <!-- Links -->
+    <div class="fc">
+      <h4>Produktet</h4>
+      <ul class="fl">
+        <li><a href="#">Panele fotovoltaike</a></li>
+        <li><a href="#">Dushe Diellore</a></li>
+        <li><a href="#">Ngrohës Uji</a></li>
+        <li><a href="#">Invertërë</a></li>
+        <li><a href="#">Akumulatorë</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Kompania</h4>
+      <ul class="fl">
+        <li><a href="#">Rreth nesh</a></li>
+        <li><a href="#">Projektet</a></li>
+        <li><a href="#">Certifikatat</a></li>
+        <li><a href="#">Partnerët</a></li>
+        <li><a href="#">Karriera</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Kontakt</h4>
+      <ul class="fl">
+        <li><a href="tel:+355000000000">+355 00 000 000</a></li>
+        <li><a href="mailto:info@sunova.al">info@sunova.al</a></li>
+        <li><a href="#">Tiranë, Shqipëri</a></li>
+        <li><a href="#">E H – E Sh: 08–18</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Ligjore 2026</h4>
+      <ul class="fl">
+        <li><a href="#" data-legal-open="privacy">Politika e privatësisë 2026</a></li>
+        <li><a href="#" data-legal-open="protection">Mbrojtja e të dhënave 2026</a></li>
+        <li><a href="#" data-legal-open="cookies">Politika e cookies 2026</a></li>
+        <li><a href="#" data-legal-open="terms">Kushtet dhe mbrojtja</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fbot">
+    <p>&copy; 2026 <span>SUNOVA</span>. Të gjitha të drejtat e rezervuara.</p>
+    <p class="ftagline">POWERING A BRIGHTER TOMORROW</p>
+  </div>
+</footer>
+
+<!-- Legal modal -->
+<div class="legal-modal" id="legalModal" aria-hidden="true">
+  <div class="legal-backdrop" data-legal-close></div>
+  <div class="legal-panel" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <button class="legal-close" type="button" data-legal-close aria-label="Mbyll">×</button>
+    <p class="legal-kicker">SUNOVA // Legal Framework 2026</p>
+    <h2 id="legalTitle">Politika e privatësisë 2026</h2>
+    <div class="legal-body" id="legalBody"></div>
+  </div>
+</div>
+
+<!-- Cookie consent banner -->
+<div class="cookie-banner" id="cookieBanner" hidden>
+  <div>
+    <strong>Cookies 2026</strong>
+    <p>SUNOVA përdor cookies të domosdoshme për funksionimin e faqes dhe cookies analitike vetëm me pëlqimin tuaj.</p>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-btn ghost" data-cookie-choice="reject">Refuzo</button>
+    <button type="button" class="cookie-btn" data-cookie-choice="accept">Prano</button>
+  </div>
+</div>
+
+
+<!-- ╔════════════════════════════════════════════════════════╗
+     ║  SCRIPTS — modular files in js/. Order matters:        ║
+     ║   1) i18n dictionary BEFORE the language switcher      ║
+     ║   2) language switcher BEFORE any inline setLang(...)  ║
+     ║      buttons fire (they only fire on click → safe)     ║
+     ║   3) form.js must define sf() before the form submits  ║
+     ╚════════════════════════════════════════════════════════╝ -->
+<script src="js/i18n/dictionary.js"></script>
+<script src="js/i18n/lang-switcher.js"></script>
+<script src="js/modules/scroll-progress.js"></script>
+<!-- <script src="js/modules/cursor.js"></script> -->
+<script src="js/modules/navigation.js"></script>
+<script src="js/modules/interactions.js"></script>
+<script src="js/modules/form.js"></script>
+<script src="js/modules/legal.js"></script>
+</body>
+</html>

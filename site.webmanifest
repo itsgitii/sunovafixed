@@ -1,0 +1,13 @@
+{
+  "name": "SUNOVA",
+  "short_name": "SUNOVA",
+  "description": "Panele fotovoltaike, dushe diellore dhe sisteme të plota me inoks premium.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0D1526",
+  "icons": [
+    { "src": "/assets/sunova-logo-photoroom.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/sunova-logo-photoroom.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

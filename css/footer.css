@@ -1,0 +1,107 @@
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER — dark, brand + link columns + socials + bottom bar
+═══════════════════════════════════════════════════════════════ */
+
+footer { background: var(--navy); padding: 56px 48px 28px; color: rgba(255,255,255,.7); }
+
+.ftop {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 40px; margin-bottom: 40px;
+}
+
+/* ── Brand block ───────────────────────────────────────────── */
+.flogo-wrap  { display: flex; align-items: center; margin-bottom: 14px; }
+.footer-logo-real {
+  width: 130px;
+  height: 56px;
+  object-fit: contain;
+  object-position: left center;
+}
+.fbrand p  { font-size: 13px; line-height: 1.65; color: rgba(255,255,255,.45); max-width: 260px; margin-bottom: 20px; }
+
+/* ── Socials ───────────────────────────────────────────────── */
+.fsoc { display: flex; gap: 10px; }
+.sb {
+  --social: var(--gold);
+  width: 40px; height: 40px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--social);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(var(--navy), var(--navy)) padding-box,
+    linear-gradient(135deg, rgba(255,255,255,.28), var(--social)) border-box;
+  box-shadow: 0 10px 26px rgba(0,0,0,.18);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+}
+.sb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,.45), transparent 30%),
+    linear-gradient(135deg, color-mix(in srgb, var(--social), #fff 18%), var(--social));
+  opacity: .16;
+  transform: scale(.72);
+  transition: transform .24s ease, opacity .24s ease;
+}
+.sb .ic {
+  width: 19px;
+  height: 19px;
+  position: relative;
+  z-index: 1;
+  filter: none;
+  transition: filter .22s ease, transform .22s ease;
+}
+.fsoc .sb:nth-child(1) { --social: #1877F2; }
+.fsoc .sb:nth-child(1) .ic { filter: invert(37%) sepia(96%) saturate(2273%) hue-rotate(202deg) brightness(99%) contrast(92%); }
+.fsoc .sb:nth-child(2) { --social: #0A66C2; }
+.fsoc .sb:nth-child(2) .ic { filter: invert(32%) sepia(82%) saturate(1640%) hue-rotate(185deg) brightness(92%) contrast(99%); }
+.fsoc .sb:nth-child(3) { --social: #DD2A7B; }
+.fsoc .sb:nth-child(3) .ic { filter: invert(28%) sepia(96%) saturate(2207%) hue-rotate(309deg) brightness(90%) contrast(92%); }
+.fsoc .sb:nth-child(4) { --social: #FF0033; }
+.fsoc .sb:nth-child(4) .ic { filter: invert(17%) sepia(96%) saturate(6415%) hue-rotate(342deg) brightness(101%) contrast(105%); }
+.sb:hover {
+  transform: translateY(-4px) scale(1.07);
+  border-color: color-mix(in srgb, var(--social), #fff 30%);
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--social), #000 64%);
+}
+.sb:hover::before { opacity: 1; transform: scale(1); }
+.sb:hover .ic { filter: brightness(0) invert(1); transform: scale(1.08); }
+
+/* ── Link columns ──────────────────────────────────────────── */
+.fc h4 { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold2); margin-bottom: 14px; }
+.fl    { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.fl a  { color: rgba(255,255,255,.5); text-decoration: none; font-size: 13px; transition: color .15s; }
+.fl a:hover { color: rgba(255,255,255,.85); }
+
+/* ── Bottom bar ────────────────────────────────────────────── */
+.fbot {
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding-top: 22px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.fbot p      { font-size: 12px; color: rgba(255,255,255,.4); }
+.fbot span   { color: var(--gold2); }
+.fbot .ftagline { font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,.22); }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  footer { padding: 44px 24px 24px; }
+  .ftop  { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+@media (max-width: 768px) {
+  footer { padding: 40px 20px 22px; }
+  .ftop  { grid-template-columns: 1fr; gap: 28px; }
+  .fbot  { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+@media (max-width: 480px) {
+  footer { padding: 32px 16px 20px; }
+}
+
+/* ── RTL ────────────────────────────────────────────────────── */
+[dir="rtl"] .ftop { direction: rtl; }
